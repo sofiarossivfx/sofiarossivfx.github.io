@@ -101,15 +101,14 @@
   /* ritaglio: la ragazza al centro (inchiostro tra y 368 e 1520 su 1600) */
   #feat canvas{aspect-ratio:1280/1312;object-fit:cover;object-position:50% 100%;background:var(--cream)}
   #feat canvas.whole{object-fit:contain}   /* le altre tavole (4:5) si vedono intere */
-  /* frecce in trasparenza per sfogliare le tavole */
-  .fa{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-    background:rgba(255,255,255,.28);backdrop-filter:blur(3px);color:#fff;opacity:.75;transition:opacity .2s,background .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
-  .fa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  /* frecce per sfogliare le tavole: lo stesso segno del fumetto ingrandito, col contorno scuro per vedersi anche sul chiaro */
+  .fa{position:absolute;top:50%;translate:0 -50%;width:38px;height:50px;display:grid;place-items:center;font:400 44px/1 Zerocalcare,Caveat,cursive;
+    color:#fff;-webkit-text-stroke:5px #17120d;paint-order:stroke fill;opacity:.95;transition:opacity .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
   .fa.prev{left:12px}.fa.next{right:12px}
   .first .prev,.first .lb-prev,.single .lb-next{visibility:hidden}   /* dalla prima tavola non si torna indietro all'ultima */
   @media (hover:hover){.fa{opacity:0}}   /* col mouse: visibili solo passando sulla vignetta; sul telefono restano sempre */
   #feat:hover .fa,.fa:focus-visible{opacity:1}
-  .fa:hover{background:rgba(255,255,255,.45)}.fa.prev:hover{transform:translateX(-2px)}.fa.next:hover{transform:translateX(2px)}
+  .fa.prev:hover{transform:translateX(-3px) scale(1.12)}.fa.next:hover{transform:translateX(3px) scale(1.12)}
   .feature.feature .story p{font-size:16px;line-height:1.6;color:#4a443d;margin-bottom:16px}   /* identico al testo di About me */
   .sec-head .sub{margin-top:14px;max-width:none}
   .feature .note{font-size:15.4px;color:var(--accent);transform:rotate(-3deg);display:inline-block;margin-bottom:10px}
@@ -126,12 +125,10 @@
   /* fumetti: la carta attorno al bordo nero è trasparente, quindi niente riquadro: il bordo disegnato è il contorno */
   #wall-comics .art{background:none;box-shadow:none;border-radius:0;overflow:visible}
   #wall-comics .art canvas{filter:drop-shadow(0 8px 14px rgba(30,30,35,.12))}
-  /* frecce nella griglia: fondo scuro, si vedono anche sui disegni chiari */
-  .wall .fa{width:17px;height:17px;background:rgba(20,15,10,.5);backdrop-filter:none}.wall .fa svg{width:11px;height:11px;stroke-width:3}
-  .wall .fa::before{content:"";position:absolute;inset:-64px -12px}   /* area cliccabile più grande: cliccando di seguito si resta sulla freccia anche se si sposta */
+  .wall .fa{width:26px;height:40px;font-size:34px;-webkit-text-stroke-width:4px}
+  .wall .fa::before{content:"";position:absolute;inset:-52px -8px}   /* area cliccabile più grande: cliccando di seguito si resta sulla freccia anche se si sposta */
   .wall .titled .fa{top:62.5%}   /* prima tavola col titolo: a metà del riquadro sotto (che va dal 25% in giù) */
   .wall .fa.prev{left:9px}.wall .fa.next{right:9px}
-  .wall .fa:hover{background:rgba(20,15,10,.7)}
   .wall .art:hover .fa{opacity:1}.wall .art.out .fa{top:40.2%}
   .art.many canvas{aspect-ratio:1;object-fit:contain}   /* stessa altezza per tutte le tavole: la griglia non salta */
   .wall .card h3{font-weight:400;font-size:17px;line-height:1.1;margin-top:12px}
@@ -212,8 +209,8 @@
     </div>
     <div class="feature">
       <figure class="art first" id="feat"><canvas width="1280" height="1600" role="img" aria-label="Under the skin"></canvas><span class="count">1/5</span>
-        <button class="fa prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
-        <button class="fa next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></figure>
+        <button class="fa prev" aria-label="Previous image">‹</button>
+        <button class="fa next" aria-label="Next image">›</button></figure>
       <div class="story zc"><span class="note">where it all began</span><h2>Under the skin</h2>
         <p>Under the skin was my first drawing. I think that, in part, I was trying to capture the moment I became aware of the love I feel for myself: naked, and completely exposed in all my fragility.</p>
         <p>It is about accepting who I am and how I'm made.</p>
@@ -288,7 +285,7 @@ async function paint(c, f, max = 4000) {
 }
 const GRID = 1100;   // larghezza massima nella griglia; ingrandita si vede la misura piena
 const lazy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lazy.unobserve(e.target); paint(e.target, e.target._f, GRID); } }), { rootMargin: "400px" });
-// Ogni opera: titolo + pagine in ordine. Il file "ph-..." è un segnaposto (screenshot da Instagram): da sostituire col file vero.
+// Ogni opera: titolo + pagine in ordine.
 const ILLUSTRATIONS = [   // a colori (Under the skin è in evidenza sopra)
   { title: "Abbraccio", pages: pg("abbraccio", 3) },
   { title: "Lascia che sia", pages: pg("lascia-che-sia", 1) },
@@ -300,7 +297,7 @@ const COMICS = [          // in bianco e nero, anche con un solo colore d'accent
   { title: "Déjà vu", pages: pg("deja-vu", 1) },
   { title: "Breve storia di redflags", pages: pg("redflags", 4), titled: true },
   { title: "Ping pong", pages: pg("ping-pong", 8), titled: true },
-  { title: "Ricordi di cacca", pages: ["ph-ricordi-di-cacca"] },
+  { title: "Ricordi di cacca", pages: pg("ricordi-di-cacca", 5), titled: true },
   { title: "Non il caffè", pages: pg("non-il-caffe", 1) },
 ];
 
@@ -321,7 +318,7 @@ document.addEventListener("keydown", e => {
 });
 
 // Opere con più tavole: frecce (o dito sul telefono) per sfogliarle nella griglia; il click apre ingrandita la tavola mostrata
-const ARROWS = `<button class="fa prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button class="fa next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+const ARROWS = `<button class="fa prev" aria-label="Previous image">‹</button><button class="fa next" aria-label="Next image">›</button>`;
 function wall(id, items, titleClass) {
   const box = document.getElementById(id);
   items.forEach(c => {
