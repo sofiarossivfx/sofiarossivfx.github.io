@@ -47,7 +47,8 @@
   @media(max-width:700px){nav ul{gap:14px;font-size:12px} .logo{font-size:13px}}
   @media(max-width:480px){nav ul li.opt{display:none}}
 
-  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden}
+  .hero{min-height:100vh;display:flex;align-items:center;padding:96px 0 40px;position:relative;overflow:hidden}
+  .hero .wrap{width:100%}   /* parte da sinistra, in linea col logo e con le altre sezioni */
   .hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 78% 28%,rgba(255,255,255,.07),transparent 45%),radial-gradient(circle at 10% 88%,rgba(255,255,255,.035),transparent 42%);pointer-events:none}
   .eyebrow{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
   h1{font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:.16em;margin-bottom:18px}
