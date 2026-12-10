@@ -10,23 +10,23 @@
   "mime": "video/mp4",
   "chunks": [
    {
-    "file": "reel.000.bin",
+    "file": ["reel.000-0.bin", "reel.000-1.bin", "reel.000-2.bin", "reel.000-3.bin"],
     "iv": "BeyNI3VYbFKCG4Y8"
    },
    {
-    "file": "reel.001.bin",
+    "file": ["reel.001-0.bin", "reel.001-1.bin", "reel.001-2.bin", "reel.001-3.bin"],
     "iv": "K4gWMI2PGnwYgrBv"
    },
    {
-    "file": "reel.002.bin",
+    "file": ["reel.002-0.bin", "reel.002-1.bin", "reel.002-2.bin", "reel.002-3.bin"],
     "iv": "FdJHmVEITrDF1yWL"
    },
    {
-    "file": "reel.003.bin",
+    "file": ["reel.003-0.bin", "reel.003-1.bin", "reel.003-2.bin", "reel.003-3.bin"],
     "iv": "oJy1cn9vjJjdDt9o"
    },
    {
-    "file": "reel.004.bin",
+    "file": ["reel.004-0.bin", "reel.004-1.bin", "reel.004-2.bin", "reel.004-3.bin"],
     "iv": "e/fq8cWAqdfeVynt"
    }
   ]
