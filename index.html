@@ -39,13 +39,15 @@
   @keyframes tangle{0%{transform:rotate(-6deg) scale(1)}12%{transform:rotate(-30deg) scale(1.08,.92)}30%{transform:rotate(190deg) scale(.62,.8)}42%{transform:rotate(320deg) scale(1.22,.86)}52%{transform:rotate(366deg) scale(.94,1.06)}60%,100%{transform:rotate(354deg) scale(1)}}
   @keyframes boil{0%{filter:url(#b1)}33%{filter:url(#b2)}66%{filter:url(#b3)}}
   @media(prefers-reduced-motion:reduce){.egg .star,.egg:hover .star{animation:none}}
-  @media(max-width:700px){.egg span{display:none}.brand{gap:10px}}
+  @media(max-width:700px){.egg{gap:5px}.egg span{width:min-content;min-width:3.9em;font-size:11px;line-height:1.05}.brand{gap:10px}}   /* telefono: la scritta sta su due righe, accanto alla stellina */
   .warp{position:fixed;inset:0;z-index:200;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease}
   .warp.on{opacity:1;pointer-events:auto}
   nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
   nav ul a:hover{color:var(--text)}
   @media(max-width:700px){nav ul{gap:14px;font-size:12px} .logo{font-size:13px}}
   @media(max-width:480px){nav ul li.opt{display:none}}
+  .logo{white-space:nowrap}
+  @media(max-width:374px){nav .wrap{padding:0 16px}nav ul{gap:10px;font-size:11px}.logo{font-size:12px;letter-spacing:.08em}.brand{gap:7px}.egg{gap:3px}.egg span{font-size:10px}.egg .star{width:15px;height:15px}}   /* telefoni piccoli */
 
   .hero{min-height:100vh;display:flex;align-items:center;padding:96px 0 40px;position:relative;overflow:hidden}
   .hero .wrap{width:100%}   /* parte da sinistra, in linea col logo e con le altre sezioni */
@@ -74,6 +76,8 @@
   .stats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px}
   .stats small{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
   .stats small a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}.stats small a:hover{color:#fff}
+  /* telefono: tre colonne sempre sulla stessa riga, sono le scritte sotto ad andare a capo */
+  @media(max-width:700px){.stats{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;gap:18px;margin-top:48px}.stats small{display:block;font-size:11px;line-height:1.45;letter-spacing:.06em;margin-top:4px}.stats div:nth-child(1){max-width:64px}.stats div:nth-child(2){max-width:96px}.stats div:nth-child(3){max-width:112px}}
 
   section{padding:110px 0}
   .label{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
@@ -171,6 +175,8 @@
     filter:grayscale(1);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
   .bio .sw{padding-top:30px}
   .about p{color:var(--muted);margin-bottom:18px;font-size:16px;max-width:640px}
+  /* telefono: foto e primo paragrafo affiancati, il secondo sotto a tutta larghezza */
+  @media(max-width:700px){.bio .intro-row{display:grid;grid-template-columns:42% minmax(0,1fr);gap:0 10px}.bio .intro-row .txt{display:contents}.bio img.me{width:100%;align-self:end;margin-bottom:14px}.bio .txt p:nth-child(2){grid-column:1/-1;max-width:none}}
   .about p strong{color:var(--text);font-weight:500}
   .about h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
   .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
