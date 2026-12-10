@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFIA ROSSI — Sketchbook</title>
+<meta name="description" content="Sofia Rossi — comics and illustrations, drawn by hand.">
+<meta name="robots" content="index, follow, noimageindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* font di Zerocalcare (Zetafonts): Zerocalcare Blockletter, uso personale; nel font lo zero è il logo di Lucca Comics: non scrivere "0" */
+  @font-face{font-family:"Zerocalcare";src:url("assets/fonts/zerocalcare.ttf") format("truetype");font-display:swap;size-adjust:150%;unicode-range:U+0020-002F,U+0031-00B6,U+00B8-00FF,U+2018-201D}   /* senza lo zero: lo scrive Caveat */
+  html{scrollbar-gutter:stable}   /* stesso spazio per la barra di scorrimento in tutte le pagine: il logo non si sposta */
+  :root{--cream:#efeff0;--paper:#f7f7f7;--ink:#1d1a17;--muted:#76736f;--line:#dcdbd9;--accent:#d9622b;--max:1180px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:Zerocalcare,Caveat,cursive;line-height:1.6;-webkit-font-smoothing:antialiased;opacity:0;transition:opacity .8s ease}
+  body.ready{opacity:1}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .zc{font-family:Zerocalcare,Caveat,cursive}
+  .sg{font-family:"Space Grotesk",Inter,sans-serif}
+
+  /* testata: piccola me + "about me" a sinistra, ritorno al lato CG a destra */
+  header.top{position:sticky;top:0;z-index:40;background:var(--cream)}
+  header.top.torn::after{opacity:1}   /* compare solo quando la pagina è scesa */
+  /* bordo inferiore a carta strappata: piccola irregolarità + ombra leggera, si nota quando la pagina scorre sotto */
+  header.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:10px;pointer-events:none;opacity:0;transition:opacity .35s ease;
+    background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 10'><filter id='b' x='-5%' y='-50%' width='110%' height='250%'><feGaussianBlur stdDeviation='.7'/></filter><path d='M0,0 L0,3 L7,4.7 L10,3.7 L14,4.7 L17,3.9 L20,2.6 L23,5.3 L27,2.8 L30,3.1 L37,1.3 L44,2.5 L52,4.7 L58,4.7 L63,3.7 L71,3.5 L74,3.5 L78,2.9 L82,4.8 L86,4.4 L91,3.7 L94,2.2 L102,3.4 L108,1.5 L111,3.2 L114,3.8 L117,2.5 L120,4.3 L125,2.9 L129,3.0 L132,5.5 L140,1.6 L144,2.5 L148,6.3 L156,3.2 L160,1.8 L165,1.9 L173,1.6 L181,2.4 L187,3.7 L190,3.8 L194,2.8 L201,1.7 L204,4.0 L210,4.0 L217,1.7 L221,1.9 L227,4.2 L230,2.2 L236,1.3 L241,3.7 L247,1.9 L255,3.5 L259,4.7 L264,2.0 L272,2.2 L275,1.7 L281,2.0 L287,2.9 L294,1.9 L301,1.5 L307,5.3 L314,4.8 L320,3 L320,0 Z' transform='translate(0 1.1)' fill='%23000' fill-opacity='.16' filter='url(%23b)'/><path d='M0,0 L0,3 L7,4.7 L10,3.7 L14,4.7 L17,3.9 L20,2.6 L23,5.3 L27,2.8 L30,3.1 L37,1.3 L44,2.5 L52,4.7 L58,4.7 L63,3.7 L71,3.5 L74,3.5 L78,2.9 L82,4.8 L86,4.4 L91,3.7 L94,2.2 L102,3.4 L108,1.5 L111,3.2 L114,3.8 L117,2.5 L120,4.3 L125,2.9 L129,3.0 L132,5.5 L140,1.6 L144,2.5 L148,6.3 L156,3.2 L160,1.8 L165,1.9 L173,1.6 L181,2.4 L187,3.7 L190,3.8 L194,2.8 L201,1.7 L204,4.0 L210,4.0 L217,1.7 L221,1.9 L227,4.2 L230,2.2 L236,1.3 L241,3.7 L247,1.9 L255,3.5 L259,4.7 L264,2.0 L272,2.2 L275,1.7 L281,2.0 L287,2.9 L294,1.9 L301,1.5 L307,5.3 L314,4.8 L320,3 L320,0 Z' fill='%23efeff0'/></svg>") repeat-x 0 0/320px 10px}
+  /* carta da acquerello: assets/sketchbook/paper.jpg è fatta con pezzi della carta vera del disegno (384px, ripetibile).
+     --grain la porta alla stessa scala del disegno sullo schermo (calcolata nello script); "fixed" su body e header
+     così la grana combacia e l'header resta dello stesso foglio */
+  /* versione SENZA texture (attuale). Per riattivarla basta aggiungere class="paper" al <body> */
+  body.paper,body.paper header.top{background:var(--cream) url("assets/sketchbook/paper.jpg") 0 0/var(--grain,240px) fixed}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .me{display:flex;align-items:center;gap:12px}
+  .me img{height:52px;width:auto;display:block;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+  .me a.pic:hover img{transform:rotate(-6deg) scale(1.06)}
+  .me .names{display:flex;flex-direction:column;align-items:center;gap:5px;transform:rotate(-2deg)}
+  .sig{display:inline-flex;align-items:center;gap:5px;font-size:19px;line-height:1;transition:color .2s}
+  /* due fagiolini di soia specchiati (soia → soiarossa), rosso dei capelli del tatuaggio in Dentro la pelle: #c9392d */
+  .sig .soy{width:16px;height:12px;flex:none;overflow:visible;transform:rotate(-32deg);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .sig .soy:last-child{transform:scaleX(-1) rotate(-32deg)}   /* inclinati: la punta esterna scende */
+  .sig:hover{color:var(--accent)}
+  .sig:hover .soy:first-child{transform:translateY(-2px) rotate(-46deg)}.sig:hover .soy:last-child{transform:translateY(-2px) scaleX(-1) rotate(-46deg)}
+  .about-link{font-size:12px;line-height:1;color:var(--muted);border-bottom:1.5px solid transparent;transition:.2s}
+  .about-link:hover{color:var(--ink);border-color:var(--ink)}
+  .top nav{display:flex;align-items:center;gap:22px;font-size:16px;color:var(--muted)}
+  .top nav .cg{display:inline-block;font-family:"Space Grotesk",Inter,sans-serif;font-size:15px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transform:scale(.74,1.32);transform-origin:right center}
+  .top nav a.zc{text-transform:uppercase;font-size:17.6px}   /* tutte maiuscole, alte quanto CG SIDE, stessa linea di base */
+  .top nav .cg .tri{display:inline-block;height:.7em;width:.56em;margin-right:.32em;vertical-align:baseline}   /* triangolo pieno alto quanto le maiuscole */
+  .top nav a:hover,.top nav button:hover{color:var(--ink)}
+  .top nav .cg{color:var(--ink)}
+  .sig,.top nav a{white-space:nowrap}
+  @media(max-width:600px){.top nav a:not(.cg){display:none}.me img{height:44px}}
+
+  .view{display:none}
+  .view.on{display:block;animation:in .6s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  /* scena d'apertura: la sua illustrazione "Non il caffè" con il post-it ripulito (assets/sketchbook/opening.jpg).
+     Il menu sta sul post-it: centro --nx --ny, misure --nw --nh, rotazione --nr (in % dell'immagine) */
+  .stage{padding:8px 0 40px}
+  .scene{position:relative;width:min(100%,calc((100vh - 190px)*1.037));min-width:min(100%,420px);margin:0 auto;border-radius:6px;overflow:hidden;background:var(--cream)}
+  .scene-in{position:relative;aspect-ratio:1004/957;container-type:inline-size;transform-origin:65% 68.8%;transition:transform 1s cubic-bezier(.7,0,.3,1),opacity .9s ease}
+  .scene-in > canvas.photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .scene.zoom .scene-in{transform:scale(3.4);opacity:0}
+  .postit{--nx:65.4%;--ny:70%;--nw:26%;--nh:23%;--nr:-11deg;position:absolute;left:var(--nx);top:var(--ny);width:var(--nw);height:var(--nh);
+    transform:translate(-50%,-50%) rotate(var(--nr));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;color:#1b1b1b}
+  .postit button{line-height:1;padding:.5cqw 1.5cqw;margin:-.5cqw 0;font-size:3.86cqw;letter-spacing:.03em;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+  .postit button:hover,.postit button:focus-visible{transform:scale(1.1) rotate(-3deg);color:var(--accent);outline:none}
+  .postit [data-go=comics]{font-size:5.2cqw;color:#f03c14}   /* rosso acceso aranciato */
+  .postit [data-go=comics]:hover,.postit [data-go=comics]:focus-visible{color:#c92c0a}
+  .postit [data-go=illustrations]{color:#f28a1e}   /* stesso arancio del fagiolino destro */
+  .postit [data-go=illustrations]:hover,.postit [data-go=illustrations]:focus-visible{color:#cf6a0a}
+  .postit .or{font-size:2.7cqw;color:#8a8a8a;line-height:1}
+  /* larga quanto la scena: la punta della freccia sta esattamente sotto la "&" del post-it (65.5%) a ogni misura di schermo */
+  .hint{position:relative;width:min(100%,calc((100vh - 190px)*1.037));min-width:min(100%,420px);margin:18px auto 0;min-height:29px;text-align:right;font-size:15px;color:var(--muted);white-space:nowrap}
+  .hint span{display:inline-block;margin-right:calc(34.5% + 15px);transform:rotate(-1deg)}
+  .hint .arrow{position:absolute;left:65.5%;top:-2px;margin-left:-8.4px;overflow:visible;width:22px;height:25px;color:#3a3734;animation:nudge 1.8s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-5px)}}
+  /* raccolte */
+  .sec-head{padding:30px 0 34px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .sec-head h1{font-weight:400;line-height:.9;font-size:clamp(48px,8vw,104px)}
+  .sec-head h1.zc{font-size:clamp(40px,6.5vw,84px)}
+  .sec-head p{color:var(--muted);max-width:420px;font-size:15px}
+  .back{font-size:16px;display:inline-flex;align-items:center;gap:8px;margin-bottom:6px}
+  .back:hover{color:var(--accent)}
+  .back .barrow{width:26px;height:16px;flex:none;transform:rotate(-4deg);transition:transform .2s}   /* freccia cartoon, piena e spessa */
+  .back:hover .barrow{transform:translateX(-4px) rotate(-4deg)}
+
+  .art{margin:0;overflow:hidden;border-radius:6px;cursor:zoom-in;background:#e4e3e1;position:relative;box-shadow:0 10px 30px rgba(30,30,35,.1)}
+  .art canvas{width:100%;height:auto;display:block;transition:transform .6s ease}
+  .art:hover canvas{transform:scale(1.04)}
+  .count{position:absolute;top:10px;right:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(20,15,10,.65);color:#fff}
+
+  .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;margin-bottom:70px}
+  .feature > div{padding-top:6px}
+  /* ritaglio: la ragazza al centro (inchiostro tra y 368 e 1520 su 1600) */
+  #feat canvas{aspect-ratio:1280/1312;object-fit:cover;object-position:50% 100%;background:var(--cream)}
+  #feat canvas.whole{object-fit:contain}   /* le altre tavole (4:5) si vedono intere */
+  /* frecce in trasparenza per sfogliare le tavole */
+  .fa{position:absolute;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.28);backdrop-filter:blur(3px);color:#fff;opacity:.75;transition:opacity .2s,background .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .fa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+  .fa.prev{left:12px}.fa.next{right:12px}
+  .first .prev,.first .lb-prev,.single .lb-next{visibility:hidden}   /* dalla prima tavola non si torna indietro all'ultima */
+  @media (hover:hover){.fa{opacity:0}}   /* col mouse: visibili solo passando sulla vignetta; sul telefono restano sempre */
+  #feat:hover .fa,.fa:focus-visible{opacity:1}
+  .fa:hover{background:rgba(255,255,255,.45)}.fa.prev:hover{transform:translateX(-2px)}.fa.next:hover{transform:translateX(2px)}
+  .feature.feature .story p{font-size:16px;line-height:1.6;color:#4a443d;margin-bottom:16px}   /* identico al testo di About me */
+  .sec-head .sub{margin-top:14px;max-width:none}
+  .feature .note{font-size:15.4px;color:var(--accent);transform:rotate(-3deg);display:inline-block;margin-bottom:10px}
+  .feature h2{font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1;margin-bottom:16px}
+  .feature p{color:var(--muted);max-width:440px;margin-bottom:14px}
+  .feature .ph{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;margin-top:6px}
+  @media(max-width:800px){.feature{grid-template-columns:1fr;gap:22px}}
+
+  .wall{columns:3;column-gap:24px;padding-bottom:80px}
+  .wall .card{break-inside:avoid;margin-bottom:34px}
+  /* copertina quadrata da cui il disegno esce in basso (Ele: la gamba). Il quadrato occupa 1400 dei 1740 px di altezza */
+  .art.out{background:none;box-shadow:none;border-radius:0;overflow:visible}
+  .art.out canvas{filter:drop-shadow(0 8px 14px rgba(30,30,35,.12))}
+  /* fumetti: la carta attorno al bordo nero è trasparente, quindi niente riquadro: il bordo disegnato è il contorno */
+  #wall-comics .art{background:none;box-shadow:none;border-radius:0;overflow:visible}
+  #wall-comics .art canvas{filter:drop-shadow(0 8px 14px rgba(30,30,35,.12))}
+  /* frecce nella griglia: fondo scuro, si vedono anche sui disegni chiari */
+  .wall .fa{width:17px;height:17px;background:rgba(20,15,10,.5);backdrop-filter:none}.wall .fa svg{width:11px;height:11px;stroke-width:3}
+  .wall .fa::before{content:"";position:absolute;inset:-64px -12px}   /* area cliccabile più grande: cliccando di seguito si resta sulla freccia anche se si sposta */
+  .wall .titled .fa{top:62.5%}   /* prima tavola col titolo: a metà del riquadro sotto (che va dal 25% in giù) */
+  .wall .fa.prev{left:9px}.wall .fa.next{right:9px}
+  .wall .fa:hover{background:rgba(20,15,10,.7)}
+  .wall .art:hover .fa{opacity:1}.wall .art.out .fa{top:40.2%}
+  .art.many canvas{aspect-ratio:1;object-fit:contain}   /* stessa altezza per tutte le tavole: la griglia non salta */
+  .wall .card h3{font-weight:400;font-size:17px;line-height:1.1;margin-top:12px}
+  /* fumetti: tutti quadrati, in griglia per righe, così si leggono nell'ordine dell'elenco COMICS */
+  #wall-comics{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 24px;align-items:start}#wall-comics .card{margin:0}
+  @media(max-width:900px){.wall{columns:2}#wall-comics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:520px){.wall{columns:1}#wall-comics{grid-template-columns:minmax(0,1fr)}}
+
+  /* about me */
+  .about{max-width:680px;padding:30px 0 90px}
+  .about h1{font-weight:400;font-size:clamp(40px,6vw,76px);line-height:.95;margin-bottom:22px}
+  .about p{color:#4a443d;font-size:16px;margin-bottom:16px}
+  .about .ph{display:inline-block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:18px}
+
+  footer{padding:26px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,15,10,.94);display:none;align-items:center;justify-content:center}
+  .lightbox.open{display:flex}
+  .lightbox canvas{max-width:92vw;max-height:88vh;border-radius:6px}
+  .lb-btn{position:absolute;color:#fff;font-size:34px;padding:18px;opacity:.75}
+  .lb-btn:hover{opacity:1}
+  .lb-prev{left:8px}.lb-next{right:8px}.lb-close{top:8px;right:8px;font-size:28px}
+  /* protezione disegni: niente pressione lunga o stampa; velo quando si prova a catturare lo schermo */
+  canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .veil{position:fixed;inset:0;z-index:300;background:var(--cream);display:none;place-items:center;text-align:center;padding:24px;font-size:22px;cursor:pointer}
+  .veil.on{display:grid}
+  @media print{body > *{display:none!important}}
+  @media(prefers-reduced-motion:reduce){.scene-in{transition:none}.view.on{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="me">
+      <a class="pic" href="#about" aria-label="About me"><img src="assets/sketchbook/me.png" alt=""></a>
+      <div class="names">
+        <a class="sig zc" href="https://www.instagram.com/soiarossa/" target="_blank" rel="noopener" aria-label="soiarossa on Instagram"><svg class="soy" viewBox="0 0 17 13" aria-hidden="true"><path d="M2.6 6.4C2 3.4 4.8 1.3 8.6 1.5c3.8.2 6.6 2.3 6.4 5.4-.2 3-3.3 4.5-6.4 4.2-1.6-.2-2.3-1.2-3.5-1.4C4 9.5 2.9 8.3 2.6 6.4Z" fill="#c9392d" stroke="#1d1a17" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.3 8.6c1.1.6 2.6.6 3.7 0" fill="none" stroke="#1d1a17" stroke-width="1.3" stroke-linecap="round"/><path d="M6.4 4c1-.7 2.3-.9 3.3-.7" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg> soiarossa <svg class="soy" viewBox="0 0 17 13" aria-hidden="true"><path d="M2.6 6.4C2 3.4 4.8 1.3 8.6 1.5c3.8.2 6.6 2.3 6.4 5.4-.2 3-3.3 4.5-6.4 4.2-1.6-.2-2.3-1.2-3.5-1.4C4 9.5 2.9 8.3 2.6 6.4Z" fill="#f28a1e" stroke="#1d1a17" stroke-width="1.5" stroke-linejoin="round"/><path d="M7.3 8.6c1.1.6 2.6.6 3.7 0" fill="none" stroke="#1d1a17" stroke-width="1.3" stroke-linecap="round"/><path d="M6.4 4c1-.7 2.3-.9 3.3-.7" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg></a>
+        <a class="about-link zc" href="#about">about me</a>
+      </div>
+    </div>
+    <nav>
+      <a class="zc" href="#illustrations">Illustrations</a>
+      <a class="zc" href="#comics">Comics</a>
+      <a class="cg" href="index.html"><svg class="tri" viewBox="0 0 8 10" aria-hidden="true"><path d="M8 0V10L0 5Z" fill="currentColor"/></svg>CG side</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== apertura: il caffè ===== -->
+<main class="view" id="v-home">
+  <div class="wrap stage">
+    <div class="scene" id="scene">
+      <div class="scene-wrap">
+        <div class="scene-in">
+          <canvas class="photo" width="1004" height="957" role="img"
+               aria-label="Illustrazione di Sofia: un caffè, un biscotto, una matita, il quaderno Flusso di disegnetti e un post-it sul tavolo"></canvas>
+          <!-- il post-it: posizione (centro) e rotazione in % dell'immagine, variabili --nx --ny --nw --nh --nr -->
+          <div class="postit">
+            <button class="zc" data-go="comics">COMICS</button>
+            <span class="or zc">&amp;</span>
+            <button class="zc" data-go="illustrations">ILLUSTRATIONS</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint zc"><span>pick one on the post-it</span>
+      <svg class="arrow" viewBox="0 0 32 36" aria-hidden="true"><g transform="rotate(20.6 12.2 5.4) translate(32 0) scale(-1 1)"><path d="M11 33c-1.5-5-1-10 2.5-15.5" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/><path d="M7.6 17.2 19.8 5.4l1.6 16.4c-3.6-3.2-8-4.5-13.8-4.6Z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></g></svg></p>
+  </div>
+</main>
+
+<!-- ===== illustrazioni (a colori) ===== -->
+<main class="view" id="v-illustrations">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><a class="back zc" href="#"><svg class="barrow" viewBox="0 0 30 18" aria-hidden="true"><path d="M27.5 9.8c-5.6-1.1-11.4-.7-17.2.1" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M11.6 2.2 1.8 9.7l10 6.6c-1.5-4.6-1.5-9.1-.2-14.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> back to the café</a><h1 class="zc">Illustrations</h1>
+        <p class="sub zc">In colour. Pencil, ink and an iPad, a lot of late nights.</p></div>
+    </div>
+    <div class="feature">
+      <figure class="art first" id="feat"><canvas width="1280" height="1600" role="img" aria-label="Under the skin"></canvas><span class="count">1/5</span>
+        <button class="fa prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="fa next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></figure>
+      <div class="story zc"><span class="note">where it all began</span><h2>Under the skin</h2>
+        <p>Under the skin was my first drawing. I think that, in part, I was trying to capture the moment I became aware of the love I feel for myself: naked, and completely exposed in all my fragility.</p>
+        <p>It is about accepting who I am and how I'm made.</p>
+        <p>I wanted to shout it to the world, gently: &ldquo;This is me, and this is how I want to tell my story.&rdquo;</p></div>
+    </div>
+    <div class="wall" id="wall-illustrations"></div>
+  </div>
+</main>
+
+<!-- ===== fumetti (bianco e nero) ===== -->
+<main class="view" id="v-comics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><a class="back zc" href="#"><svg class="barrow" viewBox="0 0 30 18" aria-hidden="true"><path d="M27.5 9.8c-5.6-1.1-11.4-.7-17.2.1" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M11.6 2.2 1.8 9.7l10 6.6c-1.5-4.6-1.5-9.1-.2-14.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> back to the café</a><h1 class="zc">Comics</h1></div>
+    </div>
+    <div class="wall" id="wall-comics"></div>
+  </div>
+</main>
+
+<!-- ===== about me (testo di Sofia) ===== -->
+<main class="view" id="v-about">
+  <div class="wrap">
+    <a class="back zc" href="#" style="margin-top:20px"><svg class="barrow" viewBox="0 0 30 18" aria-hidden="true"><path d="M27.5 9.8c-5.6-1.1-11.4-.7-17.2.1" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/><path d="M11.6 2.2 1.8 9.7l10 6.6c-1.5-4.6-1.5-9.1-.2-14.1Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg> back to the café</a>
+    <div class="about">
+      <div>
+        <h1 class="zc">about me</h1>
+        <p>I'm Sofi.<br>By day I build digital worlds as a CG artist; by night I draw the real one, mine.</p>
+        <p>It all started exactly a year ago. I had just come back from Australia, after a year of trying to find work in VFX in what I believed was one of the worst moments for our industry: the strikes over AI. I didn't know yet that the rise of AI itself would be even worse.</p>
+        <p>But I was also coming home from a year of incredible experiences that had made me grow so much. I needed to express all of it, and I didn't know how. That's when I started drawing myself.</p>
+        <p>Some time later, at a comics workshop, I was told that in a creative person's life there sometimes comes a moment when you start talking about yourself. Autofiction was the tool I had naturally chosen to do it.</p>
+        <p>In a time when everything is more and more artificial, I felt the need to share that human part that makes us feel less alone, and reminds us that we are all alike and always connected.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© <span id="year"></span> Sofia Rossi · All drawings are hand-made and may not be reused without permission.</footer>
+
+<div class="lightbox" id="lb">
+  <button class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <canvas role="img"></canvas>
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
+<div class="veil" id="veil"><p>Drawings are shy.<br>Click to see them again.</p></div>
+
+<script src="assets/illustration/indice.js"></script>
+<script>
+const ILLU = "assets/illustration/";
+const pg = (slug, n) => Array.from({ length: n }, (_, i) => `${slug}-${String(i + 1).padStart(2, "0")}`);
+/* I disegni sono in file .dat mescolati (strumenti/proteggi-disegni.ps1, elenco in indice.js): qui si ricompongono e si dipingono su un canvas,
+   così nella pagina non c'è nessuna immagine da scaricare */
+const blobs = new Map();
+const bytes = f => {
+  if (!blobs.has(f)) blobs.set(f, fetch(`${ILLU}${f}.dat?v=${ART[f][2]}`).then(r => { if (!r.ok) throw new Error(f); return r.arrayBuffer(); }).then(b => {
+    const u = new Uint8Array(b);
+    for (let i = 0; i < u.length; i++) u[i] ^= (i * 31 + (i >> 8) * 7 + 90) & 255;
+    return new Blob([u], { type: u[0] === 255 ? "image/jpeg" : "image/webp" });
+  }).catch(e => { blobs.delete(f); throw e; }));
+  return blobs.get(f);
+};
+async function paint(c, f, max = 4000) {
+  c._f = f;
+  try {
+    const blob = await bytes(f), [w, h] = ART[f];
+    if (c._f !== f) return;
+    const bmp = await (w > max ? createImageBitmap(blob, { resizeWidth: max, resizeHeight: Math.round(h * max / w), resizeQuality: "high" }) : createImageBitmap(blob));
+    if (c._f === f) { c.width = bmp.width; c.height = bmp.height; c.getContext("2d").drawImage(bmp, 0, 0); c.style.visibility = ""; }   // se nel frattempo si è girata pagina, scarta
+    bmp.close();
+  } catch (e) { console.warn("disegno", f, e); }
+}
+const GRID = 1100;   // larghezza massima nella griglia; ingrandita si vede la misura piena
+const lazy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lazy.unobserve(e.target); paint(e.target, e.target._f, GRID); } }), { rootMargin: "400px" });
+// Ogni opera: titolo + pagine in ordine. Il file "ph-..." è un segnaposto (screenshot da Instagram): da sostituire col file vero.
+const ILLUSTRATIONS = [   // a colori (Under the skin è in evidenza sopra)
+  { title: "Abbraccio", pages: pg("abbraccio", 3) },
+  { title: "Lascia che sia", pages: pg("lascia-che-sia", 1) },
+  { title: "Ele", pages: pg("ele", 3), covers: pg("ele-cover", 3) },
+  { title: "Piedini", pages: pg("piedini", 1) },
+];
+const COMICS = [          // in bianco e nero, anche con un solo colore d'accento
+  { title: "Sistema in aggiornamento", pages: pg("sistema", 5), titled: true },
+  { title: "Déjà vu", pages: pg("deja-vu", 1) },
+  { title: "Breve storia di redflags", pages: pg("redflags", 4), titled: true },
+  { title: "Ping pong", pages: pg("ping-pong", 8), titled: true },
+  { title: "Ricordi di cacca", pages: ["ph-ricordi-di-cacca"] },
+  { title: "Non il caffè", pages: pg("non-il-caffe", 1) },
+];
+
+/* lightbox */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("canvas");
+let list = [], cur = 0;
+const show = i => { if (i < 0) return; cur = i % list.length; paint(lbImg, list[cur]); lb.classList.toggle("first", cur === 0); lb.classList.toggle("single", list.length === 1); };
+const openList = (l, i = 0) => { list = l; lbImg.style.visibility = "hidden"; show(i); lb.classList.add("open"); };
+lb.querySelector(".lb-close").onclick = () => lb.classList.remove("open");
+lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); show(cur - 1); };
+lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); show(cur + 1); };
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") show(cur - 1);
+  if (e.key === "ArrowRight") show(cur + 1);
+});
+
+// Opere con più tavole: frecce (o dito sul telefono) per sfogliarle nella griglia; il click apre ingrandita la tavola mostrata
+const ARROWS = `<button class="fa prev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button><button class="fa next" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+function wall(id, items, titleClass) {
+  const box = document.getElementById(id);
+  items.forEach(c => {
+    const l = c.pages, t = c.covers || l, many = l.length > 1, d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<figure class="art${c.covers ? " out" : many ? " many" : ""}${c.titled ? " titled" : ""}"><canvas width="${ART[t[0]][0]}" height="${ART[t[0]][1]}" role="img" aria-label="${c.title}"></canvas>${many ? ARROWS : ""}</figure>${titleClass ? `<h3 class="${titleClass}">${c.title}</h3>` : ""}`;
+    const fig = d.querySelector("figure"), cv = fig.querySelector("canvas"); cv._f = t[0]; lazy.observe(cv);
+    let i = 0, x0 = null, swiped = false;
+    fig.onclick = () => { if (swiped) { swiped = false; return; } openList(l, i); };
+    if (many) {
+      const go = n => { if (n < 0) return; i = n % l.length; fig.classList.toggle("first", i === 0); lazy.unobserve(cv); paint(cv, t[i], GRID); fig.classList.toggle("titled", !!c.titled && i === 0); };
+      fig.classList.add("first");
+      const preload = () => t.forEach(s => bytes(s).catch(() => {}));
+      fig.querySelector(".prev").onclick = e => { e.stopPropagation(); go(i - 1); };
+      fig.querySelector(".next").onclick = e => { e.stopPropagation(); go(i + 1); };
+      fig.addEventListener("pointerenter", preload, { once: true });
+      fig.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; swiped = false; }, { passive: true });
+      fig.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); swiped = true; } });
+    }
+    box.appendChild(d);
+  });
+}
+wall("wall-illustrations", ILLUSTRATIONS, null);   // senza titolo sotto
+wall("wall-comics", COMICS, null);   // fumetti senza titolo sotto
+// Dentro la pelle: frecce per sfogliare le tavole sul posto; il click sull'immagine apre la tavola mostrata
+const FEAT = pg("dentro-la-pelle", 5), feat = document.getElementById("feat"), featCv = feat.querySelector("canvas"); featCv._f = FEAT[0]; lazy.observe(featCv);
+let fi = 0;
+function featGo(n) {
+  if (n < 0) return;
+  fi = n % FEAT.length; feat.classList.toggle("first", fi === 0);
+  lazy.unobserve(featCv); paint(featCv, FEAT[fi], 1400).then(() => featCv.classList.toggle("whole", fi > 0));
+  feat.querySelector(".count").textContent = `${fi + 1}/${FEAT.length}`;
+}
+feat.querySelector(".prev").onclick = e => { e.stopPropagation(); featGo(fi - 1); };
+feat.querySelector(".next").onclick = e => { e.stopPropagation(); featGo(fi + 1); };
+let tx = null;
+feat.addEventListener("touchstart", e => tx = e.touches[0].clientX, { passive: true });
+feat.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) { featGo(fi + (dx < 0 ? 1 : -1)); feat.dataset.swiped = 1; } });
+feat.onclick = () => { if (feat.dataset.swiped) { delete feat.dataset.swiped; return; } openList(FEAT, fi); };
+feat.addEventListener("pointerenter", () => FEAT.forEach(s => bytes(s).catch(() => {})), { once: true });   // precarica le tavole
+paint(document.querySelector(".photo"), "opening");
+
+/* protezione disegni: scoraggia, non impedisce (nessun sito può bloccare davvero uno screenshot, tanto meno sul telefono) */
+const drawing = e => e.target.closest && e.target.closest(".art,.lightbox,.scene,canvas");
+for (const ev of ["contextmenu", "dragstart"]) document.addEventListener(ev, e => { if (drawing(e)) e.preventDefault(); });
+const veil = document.getElementById("veil");
+let veilAt = 0;
+const hide = () => { veilAt = Date.now(); veil.classList.add("on"); };
+const unhide = () => { if (document.hasFocus()) veil.classList.remove("on"); };
+// il velo compare solo con le scorciatoie di cattura, non quando si clicca altrove (scelta di Sofia)
+addEventListener("focus", () => setTimeout(unhide, 250));
+document.addEventListener("keydown", e => { if (e.key === "PrintScreen" || (e.metaKey && e.shiftKey)) hide(); });   // Win+Maiusc+S, Cmd+Maiusc+3/4/5
+document.addEventListener("keyup", e => { if (e.key === "PrintScreen") hide(); });
+veil.addEventListener("click", () => veil.classList.remove("on"));
+addEventListener("pointermove", () => { if (veil.classList.contains("on") && Date.now() - veilAt > 1500) unhide(); });
+
+/* viste: #illustrations, #comics, #about, altrimenti il caffè */
+const VIEWS = ["illustrations", "comics", "about"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-" + v));
+  if (typeof grain === "function" && v === "home") grain();
+  document.body.classList.toggle("home", v === "home");
+  document.getElementById("scene").classList.remove("zoom");
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+// carta strappata sotto la barra: solo quando non si è in cima alla pagina
+const topBar = document.querySelector("header.top");
+const torn = () => topBar.classList.toggle("torn", scrollY > 4);
+addEventListener("scroll", torn, { passive: true }); torn();
+// grana della carta alla stessa scala del disegno: tassello 384px del file originale (largo 1136px), ridotto come la scena
+function grain() {
+  const sc = document.querySelector(".scene-in"), wrap = Math.min(innerWidth, 1180) - 48;
+  const w = sc.offsetWidth || (innerWidth <= 700 ? innerWidth : Math.max(Math.min(wrap, (innerHeight - 190) * 1.037), Math.min(wrap, 420)));
+  document.documentElement.style.setProperty("--grain", (384 * w / 1178).toFixed(1) + "px");
+}
+grain(); addEventListener("resize", grain);
+// cliccando una parola sul post-it: zoom dentro il post-it, poi la raccolta
+document.querySelectorAll(".postit [data-go]").forEach(b => b.onclick = () => {
+  const go = () => location.hash = b.dataset.go;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return go();
+  document.getElementById("scene").classList.add("zoom");
+  setTimeout(go, 850);
+});
+document.querySelectorAll('.back').forEach(a => a.onclick = e => { e.preventDefault(); history.pushState("", "", location.pathname); route(); });
+route();
+document.getElementById("year").textContent = String(new Date().getFullYear()).replace(/0/g, "O");   // lo zero del font è il logo di Lucca Comics: uso la O
+requestAnimationFrame(() => document.body.classList.add("ready"));
+</script>
+</body>
+</html>

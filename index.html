@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFIA ROSSI — CG Generalist</title>
+<meta name="description" content="Sofia Rossi — CG Generalist · Set dressing, Lookdev & Lighting.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a; --bg2:#131313; --line:#262626; --text:#f2f2f2; --muted:#8c8c8c;
+    --accent:#f2f2f2; /* colore principale (bianco): cambialo qui */
+    --accent-soft:rgba(255,255,255,.07);
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,10,10,.8);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+  .logo span{color:var(--accent)}
+  /* easter egg: stellina disegnata a mano accanto al nome -> sketchbook.html */
+  .brand{display:flex;align-items:center;gap:16px}
+  /* font di Zerocalcare (Zetafonts): Zerocalcare Blockletter, uso personale; nel font lo zero è il logo di Lucca Comics: non scrivere "0" */
+  @font-face{font-family:"Zerocalcare";src:url("assets/fonts/zerocalcare.ttf") format("truetype");font-display:swap;size-adjust:150%}
+  .egg{display:flex;align-items:center;gap:6px;color:#f08a4b;font-family:Zerocalcare,Caveat,cursive;font-size:12px;line-height:1;position:relative;top:1px}
+  /* lo scarabocchio si attorciglia su se stesso ogni ~3.6s (tangle) e le linee "tremano" come un disegno animato (boil, filtri SVG #b1-#b3) */
+  .egg .star{width:18px;height:18px;animation:tangle 3.6s cubic-bezier(.45,0,.3,1) infinite,boil .36s steps(1) infinite}
+  .egg:hover .star{animation:tangle 1.1s cubic-bezier(.45,0,.3,1) infinite,boil .24s steps(1) infinite}
+  .egg span{opacity:.85;transform:rotate(-3deg);transition:opacity .2s}
+  .egg:hover span{opacity:1}
+  .egg::after{content:"still human ✎";position:absolute;left:0;top:calc(100% + 10px);white-space:nowrap;font-size:11px;background:#000;border:1px solid #333;border-radius:6px;padding:4px 8px;opacity:0;transform:translateY(-4px);transition:.25s;pointer-events:none}
+  .egg:hover::after{opacity:1;transform:none}
+  @keyframes tangle{0%{transform:rotate(-6deg) scale(1)}12%{transform:rotate(-30deg) scale(1.08,.92)}30%{transform:rotate(190deg) scale(.62,.8)}42%{transform:rotate(320deg) scale(1.22,.86)}52%{transform:rotate(366deg) scale(.94,1.06)}60%,100%{transform:rotate(354deg) scale(1)}}
+  @keyframes boil{0%{filter:url(#b1)}33%{filter:url(#b2)}66%{filter:url(#b3)}}
+  @media(prefers-reduced-motion:reduce){.egg .star,.egg:hover .star{animation:none}}
+  @media(max-width:700px){.egg span,.egg::after{display:none}.brand{gap:10px}}
+  .warp{position:fixed;inset:0;z-index:200;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease}
+  .warp.on{opacity:1;pointer-events:auto}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+  @media(max-width:700px){nav ul{gap:14px;font-size:12px} .logo{font-size:13px}}
+  @media(max-width:480px){nav ul li.opt{display:none}}
+
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at 78% 28%,rgba(255,255,255,.07),transparent 45%),radial-gradient(circle at 10% 88%,rgba(255,255,255,.035),transparent 42%);pointer-events:none}
+  .eyebrow{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:.16em;margin-bottom:18px}
+  .role{font-family:"Space Grotesk",sans-serif;font-weight:300;font-size:clamp(15px,1.6vw,20px);letter-spacing:.5em;text-transform:uppercase;margin-bottom:30px}
+  .lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:600px;margin-bottom:26px}
+  .edu{display:flex;gap:18px 44px;flex-wrap:wrap;margin-bottom:40px}
+  .edu a{display:flex;align-items:center;gap:14px;transition:opacity .2s}
+  .edu a:hover{opacity:.75}
+  .edu .seal img[alt="IUAV"]{max-height:20px}
+  .edu .seal{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .edu .seal img{max-width:20px;max-height:17px;width:auto;height:auto;filter:grayscale(1) brightness(0)}
+  .edu b{display:block;font-weight:500;font-size:14px}
+  .edu span{font-size:13px;color:var(--muted)}
+  .intro a{color:var(--text);border-bottom:1px solid #555}
+  .intro a:hover{border-color:var(--text)}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid var(--line);transition:.2s;background:transparent;color:var(--text);cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
+  .btn:not(.primary){border-color:#3a3a3a}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:disabled{opacity:.5;transform:none;cursor:default}
+  .stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+  .stats b{display:block;font-family:"Space Grotesk",sans-serif;font-size:30px}
+  .stats small{color:var(--muted);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .stats small a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s}.stats small a:hover{color:#fff}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .label{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,4.5vw,56px);line-height:1.05;margin-bottom:20px}
+  .intro{color:var(--muted);max-width:640px;margin-bottom:44px}
+
+  /* ---- area protetta ---- */
+  .locked{position:relative;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 35%,#1b1b1b,#0c0c0c 75%);display:grid;place-items:center;text-align:center;padding:56px 24px}
+  .player{aspect-ratio:16/9;padding:24px}
+  .lockicon{width:44px;height:44px;margin:0 auto 16px;display:block;color:#fff}
+  .player{overflow:hidden}
+  .player .cover{position:absolute;inset:0;background:url("assets/reel-cover.jpg") 48% center/cover no-repeat;filter:brightness(.8)}
+  .lock-content{position:relative;z-index:1}
+  .btn.ghost{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.08)}
+  .cta{font-family:"Space Grotesk",sans-serif;font-size:24px}
+  .sub{font-size:13px;color:var(--muted);margin-top:6px;min-height:1.2em}
+  .pw-row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+  .pw-row input{background:rgba(0,0,0,.35);border:1px solid #3a3a3a;color:var(--text);border-radius:999px;padding:13px 20px;font:inherit;font-size:14px;width:240px;outline:none}
+  .pw-row input:focus{border-color:var(--accent)}
+  /* accettazione NDA obbligatoria prima dello sblocco */
+  .agree{display:flex;gap:10px;align-items:flex-start;max-width:420px;margin:16px auto 0;text-align:left;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer}
+  .agree input{appearance:none;flex:none;width:16px;height:16px;margin-top:1px;border:1px solid #555;border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;display:grid;place-content:center}
+  .agree input:checked{background:var(--accent);border-color:var(--accent)}
+  .agree input:checked::after{content:"";width:8px;height:4px;border:2px solid #000;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+  .agree b{color:var(--text);font-weight:600}
+  .agree.need{color:var(--text)}
+  .agree.need input{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,255,255,.08)}
+  .bar{height:3px;width:260px;margin:18px auto 0;background:var(--line);border-radius:3px;overflow:hidden;visibility:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+  .err{color:#ff8a7a}
+  .videobox{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000}
+  .videobox video{position:absolute;inset:0;width:100%;height:100%}
+  .nda{display:flex;gap:14px;align-items:flex-start;margin-top:20px;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;background:var(--bg2);font-size:14px;color:var(--muted)}
+  .nda strong{color:var(--text)}
+
+  /* ---- credits ---- */
+  .posters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+  @media(max-width:900px){.posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:520px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .pimg{position:relative;aspect-ratio:2/3;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:linear-gradient(160deg,#1d1d1d,#0d0d0d);display:grid;place-items:center;transition:.3s}
+  .pimg span{font-family:"Space Grotesk",sans-serif;font-size:15px;text-align:center;padding:12px;color:var(--muted)}
+  .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .poster:hover .pimg{transform:translateY(-4px)}
+  .poster h3{font-size:15px;font-weight:500;margin-top:12px}
+  .poster div{font-size:12px;color:var(--muted)}
+  .poster .studio{color:var(--text);opacity:.75;margin-top:2px}
+  .imdb{margin-top:36px}
+
+  /* ---- galleria archviz ---- */
+  .player .cover.arch{background-image:url("assets/archviz-cover.jpg");background-position:center;filter:brightness(.55)}
+  /* impaginazione come nel portfolio PDF: una "pagina" 2:1 per volta, immagini nelle stesse posizioni */
+  .gallery{display:flex;flex-direction:column;gap:18px}
+  .spread{position:relative;aspect-ratio:2/1;background:#000;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .spread figure{position:absolute;margin:0;overflow:hidden;cursor:zoom-in;background:#0d0d0d}
+  .spread img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .spread figure:hover img{transform:scale(1.04)}
+  .spread .ptitle{position:absolute;left:0;width:50%;top:50%;transform:translateY(-50%);text-align:center}
+  .spread .pcap{position:absolute;left:0;right:0;bottom:10%;text-align:center;font-size:clamp(9px,.9vw,13px);color:var(--muted);letter-spacing:.06em}
+  .ptitle b{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:400;font-size:clamp(14px,2.2vw,30px);letter-spacing:.3em;padding-top:.5em;border-top:1px solid #777;margin-right:-.3em}
+  .ptitle span{display:block;font-size:clamp(9px,.9vw,13px);color:var(--muted);letter-spacing:.06em;margin-top:6px}
+  @media(max-width:700px){
+    .spread{aspect-ratio:auto;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:8px}
+    .spread figure{position:static;width:100% !important;height:auto !important}
+    .spread img{height:auto}
+    .spread .ptitle{position:static;width:auto;transform:none;padding:26px 0}.spread .pcap{position:static;padding:12px 0 8px;font-size:12px}
+  }
+  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(5,5,7,.96);display:none;align-items:center;justify-content:center}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:92vw;max-height:88vh;border-radius:6px}
+  .lb-btn{position:absolute;background:none;border:0;color:#fff;font-size:34px;cursor:pointer;padding:18px;opacity:.7}
+  .lb-btn:hover{opacity:1}
+  .lb-prev{left:8px} .lb-next{right:8px} .lb-close{top:8px;right:8px;font-size:28px}
+
+  /* ---- about ---- */
+  .about{display:grid;grid-template-columns:1.6fr 1fr;gap:64px}
+  @media(max-width:900px){.about{grid-template-columns:1fr;gap:40px}}
+  /* foto allineata al titolo (braccio sinistro = "A"), testo in colonna a destra */
+  .bio .intro-row{display:flex;align-items:flex-start;gap:6px}
+  .bio .intro-row .txt{flex:1;min-width:0}
+  .bio img.me{flex:none;display:block;width:min(250px,40%);height:auto;
+    filter:grayscale(1);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent)}
+  .bio .sw{padding-top:30px}
+  .about p{color:var(--muted);margin-bottom:18px;font-size:16px}
+  .about p strong{color:var(--text);font-weight:500}
+  .about h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .tag{font-size:13px;padding:6px 14px;border-radius:999px;border:1px solid var(--line)}
+  .tag.main{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .tag.small{font-size:12px;padding:4px 11px;color:var(--muted)}
+  .timeline{list-style:none;border-left:1px solid var(--line);padding-left:20px;margin-bottom:30px}
+  .timeline li{margin-bottom:20px;position:relative}
+  .timeline li::before{content:"";position:absolute;left:-25px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--line)}
+  .timeline li.now::before{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .timeline b{display:block;font-weight:500}
+  .timeline span{display:block;font-size:13px;color:var(--muted)}
+
+
+  .contact{text-align:center}
+  .contact p{color:var(--muted);margin-bottom:36px}
+  .mail{font-family:"Space Grotesk",sans-serif;font-size:clamp(20px,3.2vw,38px);border-bottom:2px solid var(--accent);padding-bottom:4px;word-break:break-all}
+  .socials{display:flex;justify-content:center;gap:24px;margin-top:44px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .socials a:hover{color:var(--text)}
+  footer{padding:28px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center}
+
+  .fade{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .fade.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="b1"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="b2"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="14"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="b3"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="21"/><feDisplacementMap in="SourceGraphic" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">
+      <a href="#" class="logo">SOFIA <span>ROSSI</span></a>
+      <a href="sketchbook.html" class="egg" id="egg" aria-label="Sketchbook: comics and illustrations drawn by hand">
+        <img class="star" src="assets/star.png" alt="">
+        <span>not only CG…</span>
+      </a>
+    </div>
+    <ul>
+      <li><a href="#reel">Reel</a></li>
+      <li class="opt"><a href="#credits">Credits</a></li>
+      <li><a href="#archviz">ArchViz</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="opt"><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow fade">Set dressing · Lookdev · Lighting</div>
+    <h1 class="fade">SOFIA<br>ROSSI</h1>
+    <div class="role fade">CG Generalist</div>
+    <p class="lead fade">CG Generalist with a background in architecture, building believable environments for feature film, series, advertising and architectural visualization.</p>
+    <div class="edu fade">
+      <a href="https://www.iuav.it/it" target="_blank" rel="noopener"><span class="seal"><img src="assets/logos/iuav.svg" alt="IUAV"></span><div><b>Master's Degree in Architecture</b><span>IUAV University of Venice</span></div></a>
+      <a href="https://www.bigrock.it/" target="_blank" rel="noopener"><span class="seal"><img src="assets/logos/bigrock.png" alt="Big Rock"></span><div><b>Master in Computer Graphics</b><span>Big Rock Institute</span></div></a>
+    </div>
+    <div class="btns fade">
+      <a href="#reel" class="btn primary">▶ Watch Showreel</a>
+      <a href="assets/SofiaRossi_CV_2026.pdf" class="btn" download>Download CV</a>
+    </div>
+    <div class="stats fade">
+      <div><b>3+</b><small>Years in CG</small></div>
+      <div><b>6+</b><small>Film &amp; series credits</small></div>
+      <div><b>Now</b><small>Freelance @ <a href="https://www.chromatica.it/" target="_blank" rel="noopener">Chromatica VFX</a></small></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ REEL (protetta) ============ -->
+<section id="reel">
+  <div class="wrap">
+    <div class="label fade">VFX · Reel 2026</div>
+    <h2 class="fade">Showreel</h2>
+    <p class="intro fade">Lighting, lookdev and set dressing work across feature film, series and advertising.</p>
+    <div id="reel-box" class="fade">
+      <!-- Copertina sfocata: metti la tua immagine in assets/reel-cover.jpg (senza frame sotto NDA) -->
+      <form class="locked player unlock-form">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="lock-content">
+          <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
+          <div class="cta">Private showreel</div>
+          <div class="sub">Enter the password you received to watch</div>
+          <div class="pw-row">
+            <input type="password" placeholder="Password" autocomplete="off" required>
+            <button class="btn ghost" type="submit">Unlock</button>
+          </div>
+          <label class="agree"><input type="checkbox" name="nda"><span>I understand this material is under <b>NDA</b>. I won't share the password or record, download or redistribute any part of it.</span></label>
+          <div class="bar"><i></i></div>
+          <div class="sub msg"></div>
+        </div>
+      </form>
+    </div>
+    <div class="nda fade">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="flex:none;margin-top:2px;color:var(--text)" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+      <div><strong>Password protected — confidential.</strong> This reel contains material under NDA and is shared privately for recruitment purposes only. To watch it you must accept these terms: do not share the password, and do not record, download or redistribute any part of this content. To request access, <a href="mailto:s.rossisofia@gmail.com?subject=Showreel%20%26%20portfolio%20access" style="color:var(--accent);text-decoration:underline">email me</a>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDITS (pubblico) ============ -->
+<section id="credits">
+  <div class="wrap">
+    <div class="label fade">Selected credits</div>
+    <h2 class="fade">Film &amp; series</h2>
+    <p class="intro fade"><a href="https://www.imdb.com/name/nm15201138/" target="_blank" rel="noopener">Full credits on IMDb</a></p>
+    <div class="posters">
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/album-dei-sogni.jpg" alt="La famiglia Panini L'avventura delle figurine" loading="lazy" onerror="this.remove()"><span>La famiglia Panini</span></div><h3>La famiglia Panini<br>L'avventura delle figurine</h3><div>Series · Rai 1 · 2026</div><div class="studio">Chromatica VFX</div></div>
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/elf-me.jpg" alt="Elf Me" loading="lazy"></div><h3>Elf Me</h3><div>Feature film · Prime Video · 2023</div><div class="studio">EDI</div></div>
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/finalmente-lalba.jpg" alt="Finalmente l'alba" loading="lazy"></div><h3>Finalmente l'alba</h3><div>Feature film · 2023</div><div class="studio">EDI</div></div>
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/supersex.jpg" alt="Supersex" loading="lazy"></div><h3>Supersex</h3><div>Series · Netflix · 2024</div><div class="studio">EDI</div></div>
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/ripley.jpg" alt="Ripley" loading="lazy"></div><h3>Ripley</h3><div>Series · Netflix · 2024</div><div class="studio">EDI</div></div>
+      <div class="poster fade"><div class="pimg"><img src="assets/credits/le-deluge.jpg" alt="Le Déluge" loading="lazy"></div><h3>Le Déluge</h3><div>Feature film · 2024</div><div class="studio">EDI</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHVIZ (protetta) ============ -->
+<section id="archviz">
+  <div class="wrap">
+    <div class="label fade">Architectural visualization</div>
+    <h2 class="fade">ArchViz</h2>
+    <p class="intro fade">Layout, texturing and lighting for interiors and exteriors — 3ds Max, Corona, Substance Painter.</p>
+    <div id="gallery-box" class="fade">
+      <form class="locked player unlock-form">
+        <div class="cover arch" aria-hidden="true"></div>
+        <div class="lock-content">
+          <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
+          <div class="cta">Private portfolio</div>
+          <div class="sub">Use the same password as the showreel</div>
+          <div class="pw-row">
+            <input type="password" placeholder="Password" autocomplete="off" required>
+            <button class="btn ghost" type="submit">Unlock</button>
+          </div>
+          <label class="agree"><input type="checkbox" name="nda"><span>I understand this material is under <b>NDA</b>. I won't share the password or record, download or redistribute any part of it.</span></label>
+          <div class="bar"><i></i></div>
+          <div class="sub msg"></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="wrap">
+    <div class="label fade">About</div>
+    <h2 class="fade">An architect's eye for light</h2>
+    <div class="about" style="margin-top:44px">
+      <div class="bio fade">
+        <div class="intro-row">
+        <img class="me" src="assets/photo-cut.png" alt="Sofia Rossi">
+        <div class="txt">
+        <p>I'm a <strong>CG Generalist</strong> with a background in architecture and over three years of experience in VFX, series, advertising and architectural visualization.</p>
+        <p>I specialize in creating <strong>immersive, believable environments</strong>, from set dressing and lookdev to lighting, blending technical precision with artistic vision.</p>
+        <p>Since January 2026 I've been working freelance with <strong>Chromatica VFX</strong> in Rome on set dressing, lookdev and lighting.</p>
+        </div>
+        </div>
+
+        <h4 class="sw">Main software</h4>
+        <div class="tags"><span class="tag main">Houdini</span><span class="tag main">Solaris</span><span class="tag main">Redshift / Karma</span><span class="tag main">Blender</span><span class="tag main">Substance Painter</span></div>
+        <h4>Also</h4>
+        <div class="tags"><span class="tag small">3ds Max</span><span class="tag small">Arnold</span><span class="tag small">Corona</span><span class="tag small">Maya</span><span class="tag small">Nuke</span><span class="tag small">Photoshop</span><span class="tag small">InDesign</span><span class="tag small">Illustrator</span><span class="tag small">After Effects</span></div>
+        <h4>Languages</h4>
+        <div class="tags"><span class="tag small">Italian — native</span><span class="tag small">English</span></div>
+      </div>
+      <div class="fade">
+        <h4>Experience</h4>
+        <ul class="timeline">
+          <li class="now"><b>CG Generalist (Freelance) — Chromatica VFX</b><span>Rome · Jan 2026 – Present</span><span>Set dressing, lookdev, lighting</span></li>
+          <li><b>Lighting Artist — EDI Effetti Digitali Italiani</b><span>Milan · Jan 2023 – Jan 2024</span><span>Feature films &amp; advertising — lighting, rendering, precomp</span></li>
+          <li><b>CG Generalist — Tecma Solutions</b><span>Milan · Sep 2021 – Jan 2023</span><span>Architectural visualization &amp; VR</span></li>
+        </ul>
+        <h4>Education</h4>
+        <ul class="timeline">
+          <li><b>Master in Computer Graphics</b><span>Big Rock — Institute of Magic Technologies · 2021</span></li>
+          <li><b>Master's Degree in Architecture</b><span>IUAV University of Venice · 2020</span></li>
+          <li><b>High School Diploma in Art</b><span>A. Modigliani Artistic High School, Padua · 2014</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label fade">Contact</div>
+    <h2 class="fade">Let's work together</h2>
+    <p class="fade">Open to new projects. Reel and portfolio password available on request.</p>
+    <a class="mail fade" href="mailto:s.rossisofia@gmail.com?subject=Showreel%20%26%20portfolio%20access">s.rossisofia@gmail.com</a>
+    <div class="socials fade">
+      <a href="https://www.imdb.com/name/nm15201138/" target="_blank" rel="noopener">IMDb ↗</a>
+      <a href="https://www.linkedin.com/in/sofia-rossi-522b4418a/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/soiarossa/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="assets/SofiaRossi_CV_2026.pdf" download>Download CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="year"></span> Sofia Rossi · All work shown remains property of the respective studios and clients.</footer>
+
+<div class="lightbox" id="lb">
+  <button class="lb-btn lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-btn lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+/* =========================================================
+   AREA PROTETTA — non serve modificare nulla qui.
+   I contenuti cifrati stanno nella cartella private/
+   (creati con strumenti/cifra-contenuti.html).
+   ========================================================= */
+const VAULT = "private/";
+const enc = s => new TextEncoder().encode(s);
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let key = null, vault = null, busy = false;
+
+async function deriveKey(pw, salt, iterations) {
+  const base = await crypto.subtle.importKey("raw", enc(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+const dec = (iv, aad, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv), additionalData: enc(aad) }, key, data);
+const get = async f => { const r = await fetch(VAULT + f); if (!r.ok) throw new Error("missing"); return r.arrayBuffer(); };
+
+function setAll(fn) { document.querySelectorAll(".unlock-form").forEach(fn); }
+
+async function unlock(pw) {
+  const r = await fetch(VAULT + "vault.json", { cache: "no-store" });
+  if (!r.ok) throw new Error("missing");
+  vault = await r.json();
+  key = await deriveKey(pw, b64(vault.salt), vault.iterations);
+  try { await dec(vault.check.iv, "check", b64(vault.check.data)); }
+  catch { key = null; throw new Error("password"); }
+  loadGallery(); loadReel();
+}
+
+/* ---- galleria ---- */
+let imgs = [], cur = 0;
+// pagine del portfolio: posizione di ogni immagine in % della pagina 2:1 [x, y, larghezza, altezza]
+const PAGES = [
+  { title: "VIZARCH", sub: ["Layout · Texturing · Lighting"], boxes: [[50, 0, 50, 100]] },
+  { boxes: [[3.8, 0, 42.5, 100], [62.75, 17.6, 24.5, 64.9]] },
+  { boxes: [[3.8, 17.5, 64.05, 65], [71.65, 17.6, 24.55, 64.8]] },
+  { boxes: [[3.75, 17.5, 24.5, 65], [32.2, 17.5, 64.05, 65]] },
+  { boxes: [[3.75, 17.5, 24.5, 65], [37.9, 17.5, 24.5, 65], [71.65, 17.6, 24.55, 64.8]] },
+  { boxes: [[3.8, 17.5, 64.05, 65], [71.65, 17.6, 24.55, 64.8]] },
+  { boxes: [[3.75, 17.5, 24.5, 65], [32.2, 17.5, 64.05, 65]] },
+  { boxes: [[3.8, 0, 42.45, 100], [50, 0, 50, 100]] },   // The Milk Machine (col titolo) · NFT
+  { cap: "From Fallout videogame — Modeling · Texturing · Lighting", boxes: [[3.75, 18, 28.35, 56.7], [35.83, 18, 28.35, 56.7], [67.9, 18, 28.35, 56.7]] },   // Keep out · Home · Push
+];
+async function loadGallery() {
+  const box = document.getElementById("gallery-box");
+  const items = vault.gallery || [];
+  if (!items.length) { box.querySelector(".msg").textContent = "Portfolio coming soon."; return; }
+  const g = document.createElement("div"); g.className = "gallery";
+  imgs = [];
+  const fig = (i, b) => {
+    const f = document.createElement("figure"), im = document.createElement("img");
+    im.alt = "ArchViz " + (i + 1);
+    if (items[i]) im.style.aspectRatio = items[i].w + "/" + items[i].h;
+    if (b) Object.assign(f.style, { left: b[0] + "%", top: b[1] + "%", width: b[2] + "%", height: b[3] + "%" });
+    f.appendChild(im); f.onclick = () => { lbList = null; openLb(i); }; imgs[i] = im; return f;
+  };
+  // stessa impaginazione del portfolio PDF (vale se le immagini sono quelle di strumenti/originali/archviz, in ordine)
+  const usePages = items.length === PAGES.reduce((n, p) => n + p.boxes.length, 0);
+  if (usePages) {
+    let i = 0;
+    for (const p of PAGES) {
+      const s = document.createElement("div"); s.className = "spread";
+      if (p.title) { const t = document.createElement("div"); t.className = "ptitle"; t.innerHTML = `<b>${p.title}</b>${p.sub.map(x => `<span>${x}</span>`).join("")}`; s.appendChild(t); }
+      for (const b of p.boxes) s.appendChild(fig(i++, b));
+      if (p.cap) { const t = document.createElement("div"); t.className = "pcap"; t.textContent = p.cap; s.appendChild(t); }
+      g.appendChild(s);
+    }
+  } else {
+    items.forEach((_, i) => { const s = document.createElement("div"); s.className = "spread"; s.style.aspectRatio = "auto"; const f = fig(i); f.style.position = "static"; s.appendChild(f); g.appendChild(s); });
+  }
+  box.replaceChildren(g);
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    try {
+      const data = await dec(it.iv, "img:" + i, await get(it.file));
+      imgs[i].src = URL.createObjectURL(new Blob([data], { type: it.mime || "image/jpeg" }));
+    } catch (e) { console.warn("image", i, e); }
+  }
+}
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img");
+let lbList = null; // null = galleria ArchViz; altrimenti elenco di immagini (fumetti / illustrazioni)
+function openLb(i) { const L = lbList || imgs.map(x => x.src); cur = (i + L.length) % L.length; lbImg.src = L[cur]; lb.classList.add("open"); }
+function openList(list, i = 0) { lbList = list; openLb(i); }
+
+/* easter egg: dissolvenza al nero prima di passare allo sketchbook */
+document.getElementById("egg").addEventListener("click", e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const href = e.currentTarget.href, w = document.createElement("div"); w.className = "warp"; document.body.appendChild(w);
+  requestAnimationFrame(() => w.classList.add("on"));
+  setTimeout(() => location.href = href, 600);
+});
+// tornando indietro col browser la pagina può riapparire dalla cache: togli il velo nero
+addEventListener("pageshow", () => document.querySelectorAll(".warp").forEach(w => w.remove()));
+lb.querySelector(".lb-close").onclick = () => lb.classList.remove("open");
+lb.querySelector(".lb-prev").onclick = e => { e.stopPropagation(); openLb(cur - 1); };
+lb.querySelector(".lb-next").onclick = e => { e.stopPropagation(); openLb(cur + 1); };
+lb.onclick = e => { if (e.target === lb) lb.classList.remove("open"); };
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") openLb(cur - 1);
+  if (e.key === "ArrowRight") openLb(cur + 1);
+});
+lbImg.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("contextmenu", e => { if (e.target.closest(".gallery")) e.preventDefault(); });
+
+/* ---- reel ---- */
+async function loadReel() {
+  const box = document.getElementById("reel-box");
+  const form = box.querySelector("form"), msg = form.querySelector(".msg"), bar = form.querySelector(".bar");
+  const reel = vault.reel;
+  form.querySelector(".pw-row").style.display = "none";
+  form.querySelectorAll(".agree").forEach(a => a.style.display = "none");
+  form.querySelector(".cta").textContent = "Unlocked";
+  form.querySelectorAll(".sub")[0].textContent = "";
+  if (!reel || !reel.chunks.length) { msg.textContent = "Showreel coming soon."; return; }
+  bar.style.visibility = "visible";
+  try {
+    const parts = [];
+    for (let i = 0; i < reel.chunks.length; i++) {
+      msg.textContent = "Loading reel… " + Math.round(i / reel.chunks.length * 100) + "%";
+      parts.push(await dec(reel.chunks[i].iv, "reel:" + i, await get(reel.chunks[i].file)));
+      bar.firstElementChild.style.width = ((i + 1) / reel.chunks.length * 100) + "%";
+    }
+    const v = document.createElement("video");
+    v.src = URL.createObjectURL(new Blob(parts, { type: reel.mime || "video/mp4" }));
+    v.controls = true; v.playsInline = true;
+    v.setAttribute("controlsList", "nodownload");
+    v.addEventListener("contextmenu", e => e.preventDefault());
+    const vb = document.createElement("div"); vb.className = "videobox"; vb.appendChild(v);
+    box.replaceChildren(vb);
+  } catch (e) {
+    msg.className = "sub msg err";
+    msg.textContent = "Something went wrong while loading. Please reload the page and try again.";
+  }
+}
+
+/* ---- moduli password ---- */
+setAll(form => form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (busy) return; busy = true;
+  const pw = form.querySelector("input[type=password]").value;
+  const ok = form.querySelector(".agree input");
+  if (!ok.checked) {                       // prima va accettata la clausola NDA
+    busy = false; form.querySelector(".agree").classList.add("need");
+    const m = form.querySelector(".msg"); m.className = "sub msg err"; m.textContent = "Please accept the NDA terms to continue.";
+    return;
+  }
+  setAll(f => { f.querySelector("button").disabled = true; f.querySelector(".agree").classList.remove("need"); const m = f.querySelector(".msg"); m.className = "sub msg"; });
+  form.querySelector(".msg").textContent = "Checking password…";
+  try { await unlock(pw); }
+  catch (err) {
+    form.querySelector(".msg").className = "sub msg err";
+    form.querySelector(".msg").textContent = err.message === "password" ? "Wrong password. Please try again."
+      : err.message === "missing" ? "This content is not available right now."
+      : "Something went wrong. Please reload the page and try again.";
+    setAll(f => f.querySelector("button").disabled = false);
+  }
+  busy = false;
+}));
+
+document.getElementById("year").textContent = new Date().getFullYear();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll(".fade").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
