@@ -94,7 +94,6 @@
   .art{margin:0;overflow:hidden;border-radius:6px;cursor:zoom-in;background:#e4e3e1;position:relative;box-shadow:0 10px 30px rgba(30,30,35,.1)}
   .art canvas{width:100%;height:auto;display:block;transition:transform .6s ease}
   .art:hover canvas{transform:scale(1.04)}
-  .count{position:absolute;top:10px;right:10px;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(20,15,10,.65);color:#fff}
 
   .feature{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;margin-bottom:70px}
   .feature > div{padding-top:6px}
@@ -208,7 +207,7 @@
         <p class="sub zc">In colour. Pencil, ink and an iPad, a lot of late nights.</p></div>
     </div>
     <div class="feature">
-      <figure class="art first" id="feat"><canvas width="1280" height="1600" role="img" aria-label="Under the skin"></canvas><span class="count">1/5</span>
+      <figure class="art first" id="feat"><canvas width="1280" height="1600" role="img" aria-label="Under the skin"></canvas>
         <button class="fa prev" aria-label="Previous image">‹</button>
         <button class="fa next" aria-label="Next image">›</button></figure>
       <div class="story zc"><span class="note">where it all began</span><h2>Under the skin</h2>
@@ -350,7 +349,6 @@ function featGo(n) {
   if (n < 0) return;
   fi = n % FEAT.length; feat.classList.toggle("first", fi === 0);
   lazy.unobserve(featCv); paint(featCv, FEAT[fi], 1400).then(() => featCv.classList.toggle("whole", fi > 0));
-  feat.querySelector(".count").textContent = `${fi + 1}/${FEAT.length}`;
 }
 feat.querySelector(".prev").onclick = e => { e.stopPropagation(); featGo(fi - 1); };
 feat.querySelector(".next").onclick = e => { e.stopPropagation(); featGo(fi + 1); };
