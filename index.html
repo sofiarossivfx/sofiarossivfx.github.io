@@ -92,6 +92,9 @@
   @media(min-resolution:2dppx){.label::before{height:.5px;background:rgba(255,255,255,.75)}}
   h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,4.5vw,56px);line-height:1.05;margin-bottom:20px}
   .intro{color:var(--muted);max-width:640px;margin-bottom:44px}
+  /* titolo sopra ogni showreel, allineato al riquadro centrato */
+  .reel-title{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:.02em;max-width:max(720px,calc((100vh - 120px)*16/9));margin:0 auto 16px}
+  .reel-title ~ .reel-title{margin-top:64px}
 
   /* ---- area protetta ---- */
   .locked{position:relative;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 35%,#1b1b1b,#0c0c0c 75%);display:grid;place-items:center;text-align:center;padding:56px 24px}
@@ -250,12 +253,31 @@
 <!-- ============ REEL (protetta) ============ -->
 <section id="reel">
   <div class="wrap">
-    <div class="label fade">VFX · Reel 2026</div>
+    <div class="label fade">VFX · Reels</div>
     <h2 class="fade">Showreel</h2>
     <p class="intro fade">Lighting, lookdev and set dressing work across feature film, series and advertising.</p>
+    <h3 class="reel-title fade">Showreel 2026</h3>
+    <div id="reel26-box" class="fade">
+      <form class="locked player unlock-form" data-vault="r26">
+        <div class="cover" aria-hidden="true"></div>
+        <div class="lock-content">
+          <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
+          <div class="cta">Private showreel</div>
+          <div class="sub">Enter the password you received to watch</div>
+          <div class="pw-row">
+            <input type="password" placeholder="Password" autocomplete="off" required>
+            <button class="btn ghost" type="submit">Unlock</button>
+          </div>
+          <label class="agree"><input type="checkbox" name="nda"><span>I understand this material is under <b>NDA</b>. I won't share the password or record, download or redistribute any part of it.</span></label>
+          <div class="bar"><i></i></div>
+          <div class="sub msg"></div>
+        </div>
+      </form>
+    </div>
+    <h3 class="reel-title fade">Showreel 2025</h3>
     <div id="reel-box" class="fade">
       <!-- Copertina sfocata: metti la tua immagine in assets/reel-cover.jpg (senza frame sotto NDA) -->
-      <form class="locked player unlock-form">
+      <form class="locked player unlock-form" data-vault="main">
         <div class="cover" aria-hidden="true"></div>
         <div class="lock-content">
           <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
@@ -302,7 +324,7 @@
     <h2 class="fade">ArchViz</h2>
     <p class="intro fade">Layout, texturing and lighting for interiors and exteriors — 3ds Max, Corona, Substance Painter.</p>
     <div id="gallery-box" class="fade">
-      <form class="locked player unlock-form">
+      <form class="locked player unlock-form" data-vault="any">
         <div class="cover arch" aria-hidden="true"></div>
         <div class="lock-content">
           <svg class="lockicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2"/></svg>
@@ -393,32 +415,36 @@
    I contenuti cifrati stanno nella cartella private/
    (creati con strumenti/cifra-contenuti.html).
    ========================================================= */
-const VAULT = "private/";
+// due casseforti con password diverse: main = Showreel 2025 + ArchViz, r26 = Showreel 2026 + ArchViz (recruiter esteri)
+const VAULTS = { main: "private/", r26: "private/r26/" };
 const enc = s => new TextEncoder().encode(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let key = null, vault = null, busy = false;
+let busy = false, galleryDone = false;
 
 async function deriveKey(pw, salt, iterations) {
   const base = await crypto.subtle.importKey("raw", enc(pw), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey({ name: "PBKDF2", salt, iterations, hash: "SHA-256" },
     base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
 }
-const dec = (iv, aad, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv), additionalData: enc(aad) }, key, data);
-const get = async f => {
-  if (Array.isArray(f)) return new Blob(await Promise.all(f.map(get))).arrayBuffer();   // blocco diviso in più file
-  const r = await fetch(VAULT + f); if (!r.ok) throw new Error("missing"); return r.arrayBuffer();
+const decWith = (key, iv, aad, data) => crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(iv), additionalData: enc(aad) }, key, data);
+const getFrom = async (base, f) => {
+  if (Array.isArray(f)) return new Blob(await Promise.all(f.map(x => getFrom(base, x)))).arrayBuffer();   // blocco diviso in più file
+  const r = await fetch(base + f); if (!r.ok) throw new Error("missing"); return r.arrayBuffer();
 };
 
-function setAll(fn) { document.querySelectorAll(".unlock-form").forEach(fn); }
+function setAll(fn, name) { document.querySelectorAll(`.unlock-form[data-vault="${name}"]`).forEach(fn); }
 
-async function unlock(pw) {
-  const r = await fetch(VAULT + "vault.json", { cache: "no-store" });
+async function unlock(pw, name) {
+  const base = VAULTS[name];
+  const r = await fetch(base + "vault.json", { cache: "no-store" });
   if (!r.ok) throw new Error("missing");
-  vault = await r.json();
-  key = await deriveKey(pw, b64(vault.salt), vault.iterations);
-  try { await dec(vault.check.iv, "check", b64(vault.check.data)); }
-  catch { key = null; throw new Error("password"); }
-  loadGallery(); loadReel();
+  const v = await r.json();
+  const key = await deriveKey(pw, b64(v.salt), v.iterations);
+  const s = { vault: v, dec: (...a) => decWith(key, ...a), get: f => getFrom(base, f) };
+  try { await s.dec(v.check.iv, "check", b64(v.check.data)); }
+  catch { throw new Error("password"); }
+  if (!galleryDone && (v.gallery || []).length) { galleryDone = true; loadGallery(s); }   // l'ArchViz si apre con l'una o l'altra password
+  loadReel(s, name === "main" ? "reel-box" : "reel26-box");
 }
 
 /* ---- galleria ---- */
@@ -435,7 +461,7 @@ const PAGES = [
   { boxes: [[3.8, 0, 42.45, 100], [50, 0, 50, 100]] },   // The Milk Machine (col titolo) · NFT
   { cap: "From Fallout videogame — Modeling · Texturing · Lighting", boxes: [[3.75, 18, 28.35, 56.7], [35.83, 18, 28.35, 56.7], [67.9, 18, 28.35, 56.7]] },   // Keep out · Home · Push
 ];
-async function loadGallery() {
+async function loadGallery({ vault, dec, get }) {
   const box = document.getElementById("gallery-box");
   const items = vault.gallery || [];
   if (!items.length) { box.querySelector(".msg").textContent = "Portfolio coming soon."; return; }
@@ -500,8 +526,8 @@ lbImg.addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("contextmenu", e => { if (e.target.closest(".gallery")) e.preventDefault(); });
 
 /* ---- reel ---- */
-async function loadReel() {
-  const box = document.getElementById("reel-box");
+async function loadReel({ vault, dec, get }, boxId) {
+  const box = document.getElementById(boxId);
   const form = box.querySelector("form"), msg = form.querySelector(".msg"), bar = form.querySelector(".bar");
   const reel = vault.reel;
   form.querySelector(".pw-row").style.display = "none";
@@ -531,9 +557,10 @@ async function loadReel() {
 }
 
 /* ---- moduli password ---- */
-setAll(form => form.addEventListener("submit", async e => {
+document.querySelectorAll(".unlock-form").forEach(form => form.addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return; busy = true;
+  const name = form.dataset.vault;
   const pw = form.querySelector("input[type=password]").value;
   const ok = form.querySelector(".agree input");
   if (!ok.checked) {                       // prima va accettata la clausola NDA
@@ -541,15 +568,22 @@ setAll(form => form.addEventListener("submit", async e => {
     const m = form.querySelector(".msg"); m.className = "sub msg err"; m.textContent = "Please accept the NDA terms to continue.";
     return;
   }
-  setAll(f => { f.querySelector("button").disabled = true; f.querySelector(".agree").classList.remove("need"); const m = f.querySelector(".msg"); m.className = "sub msg"; });
+  setAll(f => { f.querySelector("button").disabled = true; f.querySelector(".agree").classList.remove("need"); const m = f.querySelector(".msg"); m.className = "sub msg"; }, name);
   form.querySelector(".msg").textContent = "Checking password…";
-  try { await unlock(pw); }
+  try {
+    if (name !== "any") await unlock(pw, name);
+    else {   // ArchViz: va bene la password dell'una o dell'altra showreel
+      let ok = false;
+      for (const n of Object.keys(VAULTS)) { try { await unlock(pw, n); ok = true; break; } catch (e2) { if (e2.message !== "password" && e2.message !== "missing") throw e2; } }
+      if (!ok) throw new Error("password");
+    }
+  }
   catch (err) {
     form.querySelector(".msg").className = "sub msg err";
     form.querySelector(".msg").textContent = err.message === "password" ? "Wrong password. Please try again."
       : err.message === "missing" ? "This content is not available right now."
       : "Something went wrong. Please reload the page and try again.";
-    setAll(f => f.querySelector("button").disabled = false);
+    setAll(f => f.querySelector("button").disabled = false, name);
   }
   busy = false;
 }));
