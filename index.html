@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SOFIA ROSSI — CG Generalist</title>
 <meta name="description" content="Sofia Rossi — CG Generalist · Set dressing, Lookdev & Lighting.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sofiarossivfx.github.io/">
+<meta property="og:title" content="SOFIA ROSSI — CG Generalist">
+<meta property="og:description" content="Sofia Rossi — CG Generalist · Set dressing, Lookdev & Lighting.">
+<meta property="og:image" content="https://sofiarossivfx.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sofia Rossi, CG Generalist — Showreel 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sofiarossivfx.github.io/assets/og-cover.jpg">
 <meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +122,12 @@
   .pw-row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}
   .pw-row input{background:rgba(0,0,0,.35);border:1px solid #3a3a3a;color:var(--text);border-radius:999px;padding:13px 20px;font:inherit;font-size:14px;width:240px;outline:none}
   .pw-row input:focus{border-color:var(--accent)}
+  .pw-field{position:relative;display:inline-flex}   /* occhio per mostrare o nascondere la password */
+  .pw-field input{padding-right:48px}
+  .pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;padding:0}
+  .pw-eye:hover,.pw-eye:focus-visible{color:var(--text);background:rgba(255,255,255,.08);outline:none}
+  .pw-eye svg{width:19px;height:19px}
+  .pw-eye .off{display:none}.pw-eye[aria-pressed="true"] .on{display:none}.pw-eye[aria-pressed="true"] .off{display:block}
   /* accettazione NDA obbligatoria prima dello sblocco */
   .agree{display:flex;gap:10px;align-items:flex-start;max-width:420px;margin:16px auto 0;text-align:left;font-size:12.5px;line-height:1.5;color:var(--muted);cursor:pointer}
   .agree input{appearance:none;flex:none;width:16px;height:16px;margin-top:1px;border:1px solid #555;border-radius:4px;background:rgba(0,0,0,.35);cursor:pointer;display:grid;place-content:center}
@@ -144,6 +160,7 @@
   .imdb{margin-top:36px}
 
   /* ---- galleria archviz ---- */
+  #reel-box .player .cover{background-image:url("assets/reel-cover-2025.jpg");background-position:center}   /* Showreel 2025: Supersex, bimbo al tramonto (sfocato) */
   .player .cover.arch{background-image:url("assets/archviz-cover.jpg");background-position:center;filter:brightness(.55)}
   /* impaginazione come nel portfolio PDF: una "pagina" 2:1 per volta, immagini nelle stesse posizioni */
   .gallery{display:flex;flex-direction:column;gap:18px}
@@ -416,7 +433,7 @@
    (creati con strumenti/cifra-contenuti.html).
    ========================================================= */
 // due casseforti con password diverse: main = Showreel 2025 + ArchViz, r26 = Showreel 2026 + ArchViz (recruiter esteri)
-const VAULTS = { main: "private/", r26: "private/r26/" };
+const VAULTS = { main: "private/", r26: "private/r26b/" };
 const enc = s => new TextEncoder().encode(s);
 const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 let busy = false, galleryDone = false;
@@ -556,19 +573,38 @@ async function loadReel({ vault, dec, get }, boxId) {
   }
 }
 
-/* ---- moduli password ---- */
-document.querySelectorAll(".unlock-form").forEach(form => form.addEventListener("submit", async e => {
+/* ---- occhio: mostra o nasconde la password mentre la scrivi ---- */
+const EYE = '<svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>'
+          + '<svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+document.querySelectorAll(".pw-row input").forEach(inp => {
+  const box = document.createElement("span"); box.className = "pw-field";
+  inp.parentNode.insertBefore(box, inp); box.appendChild(inp);
+  const eye = document.createElement("button");
+  eye.type = "button"; eye.className = "pw-eye"; eye.innerHTML = EYE;
+  eye.setAttribute("aria-label", "Show password"); eye.setAttribute("aria-pressed", "false");
+  eye.addEventListener("click", () => {
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    eye.setAttribute("aria-pressed", String(show));
+    eye.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    inp.focus({ preventScroll: true });
+    const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch (e) {}
+  });
+  box.appendChild(eye);
+});
+
+/* ---- moduli password ---- */document.querySelectorAll(".unlock-form").forEach(form => form.addEventListener("submit", async e => {
   e.preventDefault();
   if (busy) return; busy = true;
   const name = form.dataset.vault;
-  const pw = form.querySelector("input[type=password]").value;
+  const pw = form.querySelector(".pw-row input").value;
   const ok = form.querySelector(".agree input");
   if (!ok.checked) {                       // prima va accettata la clausola NDA
     busy = false; form.querySelector(".agree").classList.add("need");
     const m = form.querySelector(".msg"); m.className = "sub msg err"; m.textContent = "Please accept the NDA terms to continue.";
     return;
   }
-  setAll(f => { f.querySelector("button").disabled = true; f.querySelector(".agree").classList.remove("need"); const m = f.querySelector(".msg"); m.className = "sub msg"; }, name);
+  setAll(f => { f.querySelector("button[type=submit]").disabled = true; f.querySelector(".agree").classList.remove("need"); const m = f.querySelector(".msg"); m.className = "sub msg"; }, name);
   form.querySelector(".msg").textContent = "Checking password…";
   try {
     if (name !== "any") await unlock(pw, name);
@@ -583,7 +619,7 @@ document.querySelectorAll(".unlock-form").forEach(form => form.addEventListener(
     form.querySelector(".msg").textContent = err.message === "password" ? "Wrong password. Please try again."
       : err.message === "missing" ? "This content is not available right now."
       : "Something went wrong. Please reload the page and try again.";
-    setAll(f => f.querySelector("button").disabled = false, name);
+    setAll(f => f.querySelector("button[type=submit]").disabled = false, name);
   }
   busy = false;
 }));
